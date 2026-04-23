@@ -1,0 +1,47 @@
+<div class="container">
+  <div class="card">
+    <h2>Order Management</h2>
+
+    <div class="form-inline">
+      <input [(ngModel)]="order.productName" placeholder="Product Name">
+      <input [(ngModel)]="order.amount" type="number" placeholder="Amount">
+      <button (click)="createOrder()">Create</button>
+    </div>
+
+    <hr>
+
+    <p class="info">Page: {{page + 1}} / {{totalPages}}</p>
+
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Product</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+
+      <tr *ngFor="let o of orders; trackBy: trackById">
+        <td>{{ o.id }}</td>
+        <td>{{ o.productName }}</td>
+        <td>{{ o.amount }}</td>
+        <td>{{ o.orderStatus }}</td>
+        <td>
+          <button *ngIf="o.orderStatus !== 'CANCELLED'"
+                  (click)="cancelOrder(o.id)">
+            Cancel
+          </button>
+
+          <span class="cancelled" *ngIf="o.orderStatus === 'CANCELLED'">
+            Cancelled
+          </span>
+        </td>
+      </tr>
+    </table>
+
+    <div class="pagination">
+      <button (click)="prevPage()">Prev</button>
+      <button (click)="nextPage()">Next</button>
+    </div>
+  </div>
+</div>

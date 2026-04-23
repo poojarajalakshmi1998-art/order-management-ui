@@ -1,0 +1,32 @@
+<div class="container">
+  <div class="card">
+    <h2>Register</h2>
+
+    <form (ngSubmit)="register()" #registerForm="ngForm">
+
+      <input type="text" name="username"
+             [(ngModel)]="username"
+             required placeholder="Username" #uname="ngModel">
+
+      <p class="error" *ngIf="uname.invalid && uname.touched">
+        Username is required
+      </p>
+
+      <input type="password" name="password"
+             [(ngModel)]="password"
+             required minlength="8"
+             placeholder="Password" #pwd="ngModel">
+
+      <p class="error" *ngIf="pwd.invalid && pwd.touched">
+        Password must be 8+ chars
+      </p>
+
+      <select [(ngModel)]="role" name="role">
+        <option value="ROLE_USER">User</option>
+        <option value="ROLE_ADMIN">Admin</option>
+      </select>
+
+      <button [disabled]="registerForm.invalid">Register</button>
+    </form>
+  </div>
+</div>
